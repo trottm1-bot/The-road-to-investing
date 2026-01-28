@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinLit: The Blueprint</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        card: '#1E1E1E',
+                        neon: '#39FF14', // Cyber Lime
+                        electric: '#00F0FF', // Electric Blue
+                        surface: '#2C2C2E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #121212; color: white; }
+        .neon-glow { box-shadow: 0 0 10px #39FF14; }
+        .electric-glow { box-shadow: 0 0 10px #00F0FF; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #39FF14; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-neon selection:text-black">
+
+    <nav class="fixed top-0 w-full z-50 bg-dark/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-bolt text-neon text-2xl mr-2"></i>
+                    <span class="font-bold text-xl tracking-tighter">FIN<span class="text-neon">LIT</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#dashboard" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                        <a href="#quests" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Quests</a>
+                        <a href="#calculator" class="hover:text-electric transition-colors px-3 py-2 rounded-md text-sm font-medium">Millionaire Clock</a>
+                        <a href="#glossary" class="hover:text-electric transition-colors px-3 py-2 rounded-md text-sm font-medium">Glossary</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-surface px-3 py-1 rounded-full border border-gray-700">
+                    <div class="text-xs text-gray-400">LVL 3</div>
+                    <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="bg-neon h-full w-[65%]"></div>
+                    </div>
+                    <i class="fas fa-user-astronaut text-electric"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+        <section id="dashboard" class="animate-fade-in">
+            <h2 class="text-3xl font-extrabold mb-6 flex items-center gap-3">
+                <i class="fas fa-chart-line text-neon"></i> The Skill Tree
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 hover:border-neon transition-all group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-gray-800 rounded-lg group-hover:bg-neon group-hover:text-black transition-colors">
+                            <i class="fas fa-wallet text-xl"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-400">QUEST 1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">The Hustle</h3>
+                    <p class="text-sm text-gray-400 mb-4">Income, budgeting mechanics, and the psychology of spending.</p>
+                    <div class="w-full bg-gray-700 h-1.5 rounded-full">
+                        <div class="bg-neon h-1.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                    <div class="mt-2 text-xs text-right text-neon">80% Complete</div>
+                </div>
+
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 hover:border-electric transition-all group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-gray-800 rounded-lg group-hover:bg-electric group-hover:text-black transition-colors">
+                            <i class="fas fa-rocket text-xl"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-400">QUEST 2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Money Multiplication</h3>
+                    <p class="text-sm text-gray-400 mb-4">Compound interest, stocks, ETFs, and the 'Wealth Engine'.</p>
+                    <div class="w-full bg-gray-700 h-1.5 rounded-full">
+                        <div class="bg-electric h-1.5 rounded-full" style="width: 30%"></div>
+                    </div>
+                    <div class="mt-2 text-xs text-right text-electric">30% Complete</div>
+                </div>
+
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 hover:border-red-500 transition-all group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-gray-800 rounded-lg group-hover:bg-red-500 group-hover:text-black transition-colors">
+                            <i class="fas fa-shield-alt text-xl"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-400">QUEST 3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">The Shield</h3>
+                    <p class="text-sm text-gray-400 mb-4">Credit scores, debt traps, and spotting fin-fluencer scams.</p>
+                    <div class="w-full bg-gray-700 h-1.5 rounded-full">
+                        <div class="bg-red-500 h-1.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-2 text-xs text-right text-red-500">Locked</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sim" class="bg-surface rounded-3xl p-8 border border-gray-700 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-32 bg-electric opacity-5 blur-[100px] rounded-full"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-sm uppercase tracking-widest text-gray-400 mb-1">Portfolio Balance (Simulated)</h2>
+                    <div class="text-5xl font-extrabold text-white flex items-baseline gap-2">
+                        $12,450.32 
+                        <span class="text-lg text-neon font-medium">+12.4% <i class="fas fa-arrow-up"></i></span>
+                    </div>
+                </div>
+                <button class="mt-4 md:mt-0 bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-gray-200 transition">
+                    <i class="fas fa-plus mr-2"></i> Trade
+                </button>
+            </div>
+
+            <div class="h-32 w-full flex items-end gap-1 mb-6">
+                <div class="w-1/12 bg-gray-700 h-[20%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[35%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[30%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[50%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[45%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[60%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[55%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-gray-700 h-[75%] rounded-t-sm"></div>
+                <div class="w-1/12 bg-neon h-[85%] rounded-t-sm shadow-[0_0_15px_#39FF14]"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-black/40 p-3 rounded-xl border border-gray-700">
+                    <div class="text-xs text-gray-400">AAPL</div>
+                    <div class="font-bold text-neon">+2.4%</div>
+                </div>
+                <div class="bg-black/40 p-3 rounded-xl border border-gray-700">
+                    <div class="text-xs text-gray-400">TSLA</div>
+                    <div class="font-bold text-red-500">-1.2%</div>
+                </div>
+                <div class="bg-black/40 p-3 rounded-xl border border-gray-700">
+                    <div class="text-xs text-gray-400">VTI (ETF)</div>
+                    <div class="font-bold text-neon">+0.8%</div>
+                </div>
+                <div class="bg-black/40 p-3 rounded-xl border border-gray-700">
+                    <div class="text-xs text-gray-400">BTC</div>
+                    <div class="font-bold text-electric">+5.1%</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-extrabold mb-4 leading-tight">The Millionaire <span class="text-electric">Clock</span></h2>
+                <p class="text-gray-400 mb-8">Time is your biggest asset. See how small investments blow up over time thanks to compound interest.</p>
+                
+                <div class="space-y-6 bg-card p-6 rounded-2xl border border-gray-800">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Monthly Investment ($)</label>
+                        <input type="number" id="monthlyInv" value="200" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric focus:outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Years to Grow</label>
+                        <input type="range" id="years" min="5" max="50" value="30" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-electric">
+                        <div class="text-right text-electric text-sm mt-1 font-bold"><span id="yearsVal">30</span> Years</div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Interest Rate (%) - (Avg Market ~8%)</label>
+                        <input type="number" id="rate" value="8" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric focus:outline-none transition-colors">
+                    </div>
+                    <button onclick="calculateWealth()" class="w-full bg-electric text-black font-bold py-3 rounded-lg hover:bg-cyan-300 transition-all shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                        Run Simulation
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-card p-4 rounded-2xl border border-gray-800 h-[400px] flex flex-col justify-center relative">
+                <canvas id="wealthChart"></canvas>
+                <div id="finalAmount" class="absolute top-6 right-6 text-2xl font-bold text-neon"></div>
+            </div>
+        </section>
+
+        <section id="glossary">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <h2 class="text-3xl font-extrabold">The <span class="text-gray-500 line-through decoration-red-500">Boring</span> Dictionary</h2>
+                <div class="relative w-full md:w-1/3">
+                    <i class="fas fa-search absolute left-4 top-3.5 text-gray-500"></i>
+                    <input type="text" id="searchInput" onkeyup="filterGlossary()" placeholder="Search terms..." class="w-full bg-card border border-gray-700 rounded-full py-3 pl-12 pr-4 focus:border-neon focus:outline-none text-sm">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="glossaryGrid">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-gray-800 py-12 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">© 2024 FinLit. Not financial advice. Just common sense.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. GLOSSARY DATA & LOGIC ---
+        const terms = [
+            { term: "Asset", def: "Anything that puts money INTO your pocket (stocks, business, real estate)." },
+            { term: "Liability", def: "Anything that takes money OUT of your pocket (car loans, subscriptions)." },
+            { term: "Compound Interest", def: "Interest on your interest. It's a snowball effect for money." },
+            { term: "Bull Market", def: "Economy is charging ahead. Prices up. Vibes good." },
+            { term: "Bear Market", def: "Economy is hibernating. Prices down. People scared." },
+            { term: "ETF", def: "A basket of stocks. Instead of buying one egg, you buy the whole carton." },
+            { term: "Inflation", def: "Why a bag of chips costs $2 now instead of 50 cents. Money loses power over time." },
+            { term: "Dividends", def: "A 'thank you' payment companies send you just for owning their stock." },
+            { term: "APY", def: "Annual Percentage Yield. The higher this is, the faster your savings grow." },
+            { term: "Credit Score", def: "Your 'Adult GPA'. Determines if banks trust you enough to lend you money." }
+        ];
+
+        const glossaryGrid = document.getElementById('glossaryGrid');
+
+        function renderGlossary(filter = "") {
+            glossaryGrid.innerHTML = "";
+            const filtered = terms.filter(t => t.term.toLowerCase().includes(filter.toLowerCase()));
+            
+            filtered.forEach(t => {
+                const card = document.createElement('div');
+                card.className = "bg-card p-6 rounded-xl border border-gray-800 hover:border-gray-600 transition-all";
+                card.innerHTML = `
+                    <h4 class="text-neon font-bold text-lg mb-2">${t.term}</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">${t.def}</p>
+                `;
+                glossaryGrid.appendChild(card);
+            });
+        }
+
+        // Initial Render
+        renderGlossary();
+
+        // Search Function
+        function filterGlossary() {
+            const query = document.getElementById('searchInput').value;
+            renderGlossary(query);
+        }
+
+
+        // --- 2. MILLIONAIRE CLOCK LOGIC (CHART.JS) ---
+        let myChart;
+
+        function initChart() {
+            const ctx = document.getElementById('wealthChart').getContext('2d');
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Your Wealth ($)',
+                        data: [],
+                        borderColor: '#00F0FF',
+                        backgroundColor: 'rgba(0, 240, 255, 0.1)',
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: '#333' }, ticks: { color: '#888' } },
+                        y: { grid: { color: '#333' }, ticks: { color: '#888' } }
+                    }
+                }
+            });
+            calculateWealth(); // Run once on load
+        }
+
+        function calculateWealth() {
+            // Get inputs
+            const p = 0; // Starting with 0 for simplicity
+            const monthly = parseFloat(document.getElementById('monthlyInv').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            const years = parseInt(document.getElementById('years').value);
+            const n = 12; // Compounded monthly
+
+            // Update slider text
+            document.getElementById('yearsVal').innerText = years;
+
+            // Generate Data Points
+            let labels = [];
+            let data = [];
+            let currentAmount = 0;
+
+            for (let i = 1; i <= years; i++) {
+                // Future Value of a Series formula simplified loop
+                // FV = P * ((1+r)^n - 1) / r  (roughly, doing loop for array data)
+                
+                for(let m=0; m<12; m++){
+                    currentAmount = (currentAmount + monthly) * (1 + rate/12);
+                }
+                
+                labels.push(`Year ${i}`);
+                data.push(currentAmount);
+            }
+
+            // Update Chart
+            myChart.data.labels = labels;
+            myChart.data.datasets[0].data = data;
+            myChart.update();
+
+            // Update Text Display
+            document.getElementById('finalAmount').innerText = 
+                "$" + Math.floor(currentAmount).toLocaleString();
+        }
+
+        // Listen for slider change
+        document.getElementById('years').addEventListener('input', calculateWealth);
+
+        // Initialize
+        window.onload = initChart;
+
+    </script>
+</body>
+</html>
